@@ -1,0 +1,15 @@
+{% extends 'library/manager/base_manager.html' %}
+{% block title %}حذف کتاب{% endblock %}
+{% block manager_content %}
+<div class="card shadow-sm border-danger">
+<div class="card-body">
+    <h4 class="text-danger">حذف کتاب</h4>
+    <p>آیا از حذف دائمی کتاب «<strong>{{ book.title }}</strong>» از دیتابیس مطمئن هستید؟ این عملیات غیرقابل بازگشت است.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">بله، حذف کن</button>
+        <a href="{% url 'library:manager_book_list' %}" class="btn btn-outline-secondary">انصراف</a>
+    </form>
+</div>
+</div>
+{% endblock %}

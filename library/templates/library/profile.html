@@ -1,0 +1,37 @@
+{% extends 'library/base.html' %}
+{% block title %}پروفایل من{% endblock %}
+{% block content %}
+<h3 class="mb-4">پروفایل من</h3>
+<p>خوش آمدید، <strong>{{ user.get_full_name|default:user.username }}</strong></p>
+
+<h5 class="mt-4 mb-3">کتاب‌های امانتی من</h5>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>کتاب</th><th>تاریخ امانت</th><th>موعد بازگشت</th><th>وضعیت</th></tr>
+    </thead>
+    <tbody>
+        {% for loan in loans %}
+        <tr>
+            <td><a href="{{ loan.book.get_absolute_url }}">{{ loan.book.title }}</a></td>
+            <td>{{ loan.borrowed_at|date:"Y/m/d" }}</td>
+            <td>{{ loan.due_date }}</td>
+            <td>
+                {% if loan.status == 'active' %}
+                    {% if loan.is_overdue %}
+                        <span class="badge bg-danger">دیرکرد دارد</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">در حال امانت</span>
+                    {% endif %}
+                {% else %}
+                    <span class="badge bg-success">بازگردانده‌شده</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-secondary">هنوز کتابی امانت نگرفته‌اید.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

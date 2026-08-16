@@ -1,0 +1,49 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        {% if book.cover %}
+            <img src="{{ book.cover.url }}" class="img-fluid rounded shadow-sm" alt="{{ book.title }}">
+        {% else %}
+            <div class="book-cover rounded d-flex align-items-center justify-content-center text-secondary" style="height:360px;">بدون تصویر</div>
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <h2>{{ book.title }}</h2>
+        <p class="text-secondary">
+            نویسنده(ها):
+            {% for a in book.authors.all %}<span class="badge bg-light text-dark border">{{ a.full_name }}</span>{% endfor %}
+        </p>
+        <p>
+            <span class="badge {% if book.is_available %}badge-available{% else %}badge-unavailable{% endif %}">
+                {% if book.is_available %}موجود ({{ book.available_copies }} از {{ book.total_copies }}){% else %}ناموجود{% endif %}
+            </span>
+            {% if book.category %}<span class="badge bg-info text-dark">{{ book.category.name }}</span>{% endif %}
+        </p>
+        <table class="table table-sm w-auto">
+            <tr><th>ناشر</th><td>{{ book.publisher|default:"—" }}</td></tr>
+            <tr><th>سال انتشار</th><td>{{ book.publish_year|default:"—" }}</td></tr>
+            <tr><th>زبان</th><td>{{ book.language }}</td></tr>
+            <tr><th>تعداد صفحات</th><td>{{ book.page_count|default:"—" }}</td></tr>
+            <tr><th>شابک</th><td>{{ book.isbn|default:"—" }}</td></tr>
+        </table>
+        <p>{{ book.description|linebreaks|default:"توضیحاتی ثبت نشده است." }}</p>
+
+        {% if user.is_authenticated %}
+            {% if already_borrowed %}
+                <div class="alert alert-info">شما این کتاب را قبلاً امانت گرفته‌اید.</div>
+            {% elif book.is_available %}
+                <form method="post" action="{% url 'library:borrow_book' book.slug %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success">امانت گرفتن این کتاب</button>
+                </form>
+            {% else %}
+                <button class="btn btn-secondary" disabled>در حال حاضر موجود نیست</button>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'library:login' %}?next={{ request.path }}" class="btn btn-outline-primary">برای امانت گرفتن وارد شوید</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'library/manager/base_manager.html' %}
+{% block title %}مدیریت دسته‌بندی‌ها{% endblock %}
+{% block manager_content %}
+<h3 class="mb-4">مدیریت دسته‌بندی‌ها</h3>
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6>افزودن دسته‌بندی جدید</h6>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <label class="form-label">نام</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">اسلاگ (انگلیسی، اختیاری)</label>
+                        {{ form.slug }}
+                    </div>
+                    <button class="btn btn-primary w-100">افزودن</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+        <table class="table mb-0">
+            <thead><tr><th>نام</th><th>تعداد کتاب</th><th></th></tr></thead>
+            <tbody>
+            {% for c in categories %}
+                <tr>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.book_count }}</td>
+                    <td>
+                        <form method="post" action="{% url 'library:manager_category_delete' c.pk %}" class="d-inline" onsubmit="return confirm('حذف شود؟');">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-danger">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="text-secondary">دسته‌بندی‌ای ثبت نشده.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

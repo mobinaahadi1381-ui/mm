@@ -1,0 +1,88 @@
+{% extends 'library/manager/base_manager.html' %}
+{% block title %}{% if mode == 'add' %}افزودن کتاب{% else %}ویرایش کتاب{% endif %}{% endblock %}
+{% block manager_content %}
+<h3 class="mb-4">{% if mode == 'add' %}➕ افزودن کتاب جدید{% else %}✏️ ویرایش «{{ book.title }}»{% endif %}</h3>
+<div class="card shadow-sm">
+<div class="card-body">
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-md-8 mb-3">
+            <label class="form-label">عنوان کتاب</label>
+            {{ form.title }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">دسته‌بندی</label>
+            {{ form.category }}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">نویسندگان (چند انتخابی)</label>
+        {{ form.authors }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label">{{ form.new_author.label }}</label>
+        {{ form.new_author }}
+        <div class="form-text">{{ form.new_author.help_text }}</div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">شابک (ISBN)</label>
+            {{ form.isbn }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">ناشر</label>
+            {{ form.publisher }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">سال انتشار</label>
+            {{ form.publish_year }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">زبان</label>
+            {{ form.language }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">تعداد صفحات</label>
+            {{ form.page_count }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">تصویر جلد</label>
+            {{ form.cover }}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">توضیحات</label>
+        {{ form.description }}
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">تعداد کل نسخه‌ها</label>
+            {{ form.total_copies }}
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">تعداد نسخه‌های موجود</label>
+            {{ form.available_copies }}
+            {% if form.available_copies.errors %}<div class="text-danger small">{{ form.available_copies.errors }}</div>{% endif %}
+        </div>
+        <div class="col-md-4 mb-3 d-flex align-items-center">
+            <div class="form-check mt-4">
+                {{ form.is_active }}
+                <label class="form-check-label">فعال / قابل نمایش در سایت</label>
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">{% if mode == 'add' %}ذخیره کتاب{% else %}ذخیره تغییرات{% endif %}</button>
+    <a href="{% url 'library:manager_book_list' %}" class="btn btn-outline-secondary">انصراف</a>
+</form>
+</div>
+</div>
+{% endblock %}

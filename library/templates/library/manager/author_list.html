@@ -1,0 +1,49 @@
+{% extends 'library/manager/base_manager.html' %}
+{% block title %}مدیریت نویسندگان{% endblock %}
+{% block manager_content %}
+<h3 class="mb-4">مدیریت نویسندگان</h3>
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6>افزودن نویسنده جدید</h6>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <label class="form-label">نام کامل</label>
+                        {{ form.full_name }}
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">بیوگرافی (اختیاری)</label>
+                        {{ form.bio }}
+                    </div>
+                    <button class="btn btn-primary w-100">افزودن</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+        <table class="table mb-0">
+            <thead><tr><th>نام</th><th>تعداد کتاب</th><th></th></tr></thead>
+            <tbody>
+            {% for a in authors %}
+                <tr>
+                    <td>{{ a.full_name }}</td>
+                    <td>{{ a.book_count }}</td>
+                    <td>
+                        <form method="post" action="{% url 'library:manager_author_delete' a.pk %}" class="d-inline" onsubmit="return confirm('حذف شود؟');">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-danger">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="text-secondary">نویسنده‌ای ثبت نشده.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

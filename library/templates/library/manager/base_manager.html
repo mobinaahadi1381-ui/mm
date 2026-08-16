@@ -1,0 +1,22 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3 col-lg-2 sidebar-manager rounded p-3 mb-4">
+        <h6 class="text-white-50 mb-3">پنل مدیریت کتابخانه</h6>
+        <div class="nav flex-column nav-pills">
+            <a class="nav-link {% if active == 'dashboard' %}active{% endif %}" href="{% url 'library:manager_dashboard' %}">🏠 داشبورد</a>
+            <a class="nav-link {% if active == 'books' %}active{% endif %}" href="{% url 'library:manager_book_list' %}">📗 کتاب‌ها</a>
+            <a class="nav-link {% if active == 'categories' %}active{% endif %}" href="{% url 'library:manager_category_list' %}">🏷 دسته‌بندی‌ها</a>
+            <a class="nav-link {% if active == 'authors' %}active{% endif %}" href="{% url 'library:manager_author_list' %}">✍️ نویسندگان</a>
+            <a class="nav-link {% if active == 'loans' %}active{% endif %}" href="{% url 'library:manager_loan_list' %}">🔄 امانت‌ها</a>
+            <a class="nav-link {% if active == 'members' %}active{% endif %}" href="{% url 'library:manager_member_list' %}">👥 اعضا</a>
+            <hr class="text-secondary">
+            <a class="nav-link" href="/admin/" target="_blank">⚙️ پنل ادمین جنگو (پیشرفته)</a>
+            <a class="nav-link" href="{% url 'library:home' %}">↩ بازگشت به سایت</a>
+        </div>
+    </div>
+    <div class="col-md-9 col-lg-10">
+        {% block manager_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'library/manager/base_manager.html' %}
+{% block title %}مدیریت امانت‌ها{% endblock %}
+{% block manager_content %}
+<h3 class="mb-4">مدیریت امانت‌ها</h3>
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link {% if status == 'active' %}active{% endif %}" href="?status=active">فعال</a></li>
+    <li class="nav-item"><a class="nav-link {% if status == 'returned' %}active{% endif %}" href="?status=returned">بازگردانده‌شده</a></li>
+    <li class="nav-item"><a class="nav-link {% if status == 'all' %}active{% endif %}" href="?status=all">همه</a></li>
+</ul>
+<div class="card shadow-sm">
+<div class="table-responsive">
+<table class="table table-striped mb-0 align-middle">
+    <thead><tr><th>کتاب</th><th>عضو</th><th>تاریخ امانت</th><th>موعد بازگشت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody>
+    {% for loan in page_obj %}
+        <tr>
+            <td>{{ loan.book.title }}</td>
+            <td>{{ loan.member }}</td>
+            <td>{{ loan.borrowed_at|date:"Y/m/d" }}</td>
+            <td>{{ loan.due_date }}</td>
+            <td>
+                {% if loan.status == 'active' %}
+                    {% if loan.is_overdue %}<span class="badge bg-danger">دیرکرد</span>{% else %}<span class="badge bg-warning text-dark">فعال</span>{% endif %}
+                {% else %}
+                    <span class="badge bg-success">بازگشته</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if loan.status == 'active' %}
+                <form method="post" action="{% url 'library:manager_loan_return' loan.pk %}">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-success">ثبت بازگشت</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6" class="text-secondary">موردی یافت نشد.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+{% endblock %}
